@@ -1,0 +1,293 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("./assets/fonts/Vazirmatn-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Tailwind utilities and future pages share these values. */
+@theme static {
+  --font-sans: "Vazirmatn", Tahoma, Arial, sans-serif;
+  --color-primary: #315c52;
+  --color-primary-dark: #293b36;
+  --color-rose: #d9b9c5;
+  --color-gold: #e7d7b8;
+  --color-mauve: #8d7180;
+  --color-cream: #f8f4f1;
+  --color-secondary: var(--color-gold);
+  --color-background: var(--color-cream);
+  --color-surface: #ffffff;
+  --color-text: #293b36;
+  --color-muted: #68756f;
+  /* Base is small mobile through 480px. These are minimum widths. */
+  --breakpoint-mobile: 30.0625rem;
+  --breakpoint-tablet: 48rem;
+  --breakpoint-laptop: 64rem;
+  --breakpoint-desktop: 90rem;
+}
+
+:root {
+  --font-family-base: var(--font-sans);
+  --type-xs: 0.75rem;
+  --type-sm: 0.875rem;
+  --type-base: 1rem;
+  --type-lg: 1.125rem;
+  --type-xl: 1.25rem;
+  --type-2xl: 1.5rem;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --border-default: 1px solid #eae3e0;
+  --shadow-sm: 0 2px 8px rgb(41 59 54 / 0.06);
+  --shadow-md: 0 8px 24px rgb(41 59 54 / 0.1);
+  --shadow-lg: 0 16px 40px rgb(41 59 54 / 0.14);
+  --content-narrow: 42rem;
+  --content-wide: 93.75rem;
+  --transition-standard: 180ms ease;
+  font-family: var(--font-family-base);
+  direction: rtl;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-width: 0;
+  min-height: 100vh;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-family-base);
+  overflow-wrap: break-word;
+}
+
+#root {
+  min-width: 0;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select,
+option {
+  font-family: inherit;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+img,
+video,
+canvas,
+svg,
+iframe,
+embed {
+  max-width: 100%;
+}
+
+/* Optional shared foundations for new pages and long text. */
+.layout-container {
+  width: 100%;
+  min-width: 0;
+  max-width: var(--content-wide);
+  margin-inline: auto;
+}
+
+.text-wrap-safe {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Shared dashboard layout patterns. The default layout is for mobile. */
+.dashboard-shell,
+.dashboard-content,
+.dashboard-page {
+  min-width: 0;
+  width: 100%;
+}
+
+.dashboard-page {
+  max-width: 93.75rem;
+  margin-inline: auto;
+  padding: var(--space-4);
+}
+
+.dashboard-sidebar {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dashboard-header-row {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.dashboard-header-row input,
+.dashboard-header-row select {
+  min-width: 0;
+}
+
+.dashboard-shell :where(section, article, form, fieldset, .grid, .flex) {
+  min-width: 0;
+}
+
+.dashboard-shell :where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-mauve);
+  outline-offset: 3px;
+}
+
+.dashboard-drawer-panel {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: min(88vw, 22rem);
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-surface);
+  animation: drawer-enter 180ms ease-out;
+}
+
+@keyframes drawer-enter {
+  from { transform: translateX(1rem); opacity: 0.7; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.table-scroll {
+  position: relative;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.responsive-card-grid,
+.responsive-form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.dashboard-shell :where([role="dialog"], [role="alertdialog"]):not(.fixed):not(.dashboard-drawer-panel),
+.dashboard-shell .fixed.inset-0 > :where(section, form) {
+  max-width: 100%;
+  max-height: calc(100dvh - 1rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dashboard-shell :where([role="dialog"], [role="alertdialog"]) header {
+  overflow-wrap: anywhere;
+}
+
+.dashboard-shell :where(input, textarea, select, img, iframe, embed) {
+  max-width: 100%;
+}
+
+@media (max-width: 767px) {
+  .dashboard-shell :where(.grid:has(> article)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-shell .dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-shell :where(form.grid, form .grid:has(> label), form .grid:has(> fieldset)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-shell :where([class~="text-[9px]"], [class~="text-[10px]"], [class~="text-[11px]"]) {
+    font-size: 0.75rem;
+    line-height: 1.55;
+  }
+
+  .dashboard-shell :where(button, nav a) {
+    min-height: 2.75rem;
+  }
+
+  .dashboard-shell :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), textarea, select) {
+    font-size: 1rem;
+  }
+
+  .dashboard-shell :where([role="dialog"], [role="alertdialog"]):not(.fixed):not(.dashboard-drawer-panel),
+  .dashboard-shell .fixed.inset-0 > :where(section, form) {
+    max-height: calc(100dvh - 1rem);
+    padding: var(--space-4);
+  }
+
+  .dashboard-shell .dashboard-header-row :where(label:has(input)) {
+    min-width: 0;
+  }
+
+  .dashboard-shell .dashboard-header-row :where(label:has(input)[class~="md:hidden"]) {
+    order: 10;
+    flex: 1 0 100%;
+  }
+}
+
+@media (min-width: 481px) {
+  .dashboard-page { padding: var(--space-6); }
+}
+
+@media (min-width: 768px) {
+  .responsive-card-grid,
+  .responsive-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1439px) {
+  .dashboard-shell :where(.grid:has(> article)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .dashboard-drawer { display: none; }
+  .dashboard-header-row { flex-wrap: nowrap; }
+  .dashboard-page { padding: var(--space-8) var(--space-8); }
+}
+
+@media (min-width: 1440px) {
+  .responsive-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-shell *,
+  .dashboard-shell *::before,
+  .dashboard-shell *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
